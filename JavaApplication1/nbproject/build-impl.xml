@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+*** GENERATED FROM project.xml - DO NOT EDIT ***
+***        EDIT ../build.xml INSTEAD         ***
+
+For the purpose of easier reading the script
+is divided into following sections:
+  - initialization
+  - compilation
+  - jar
+  - execution
+  - debugging
+  - javadoc
+  - test compilation
+  - test execution
+  - test debugging
+  - cleanup
+
+        TARGETS OF PARTICULAR INTEREST:
+        Build Sources: compile
+        Build Tests: compile-test
+        Clean Build Products: clean
+        Generate Javadoc: javadoc
+        Run Application: run
+        Run Tests: test
+-->
+<project name="JavaApplication1-impl" basedir="..">
+    <fail message="Please build using Ant 1.8.0 or higher.">
+        <condition>
+            <not>
+                <antversion atleast="1.8.0"/>
+            </not>
+        </condition>
+    </fail>
+    <property file="nbproject/private/config.properties"/>
+    <property file="nbproject/private/${config}.properties"/>
+    <property file="nbproject/configs/${config}.properties"/>
+    <property file="nbproject/project.properties"/>
+
+    <!-- =========================
+         INITIALIZATION SECTION
+         ========================= -->
+    <target name="-pre-init">
+        <!-- Empty placeholder for easier customization. -->
+        <!-- You can override this target in the ../build.xml file. -->
+    </target>
+
+    <target name="-init-private" depends="-pre-init">
+        <property file="nbproject/private/private.properties"/>
+    </target>
+
+    <target name="-init-user" depends="-init-private">
+        <property file="${user.home}/.netbeans/build.properties"/>
+    </target>
+
+    <target name="-init-project" depends="-init-user">
+        <property file="nbproject/project.properties"/>
+    </target>
+
+    <target name="-do-init" depends="-init-project">
+        <property name="platform.java" value="${java.home}/bin/java"/>
+        <available file="${platform.java}" property="platform.java.exists"/>
+        <property name="build.dir" value="build"/>
+        <property name="dist.dir" value="dist"/>
+        <property name="src.dir" value="src"/>
+        <property name="test.src.dir" value="test"/>
+        <property name="build.classes.dir" value="${build.dir}/classes"/>
+        <property name="build.test.classes.dir" value="${build.dir}/test/classes"/>
+        <property name="build.test.results.dir" value="${build.dir}/test/results"/>
+        <property name="dist.jar" value="${dist.dir}/${ant.project.name}.jar"/>
+        <property name="dist.javadoc.dir" value="${dist.dir}/javadoc"/>
+        <property name="build.generated.sources.dir" value="${build.dir}/generated-sources"/>
+        <property name="source.encoding" value="${file.encoding}"/>
+        <property name="javac.source" value="11"/>
+        <property name="javac.target" value="11"/>
+        <property name="javac.deprecation" value="false"/>
+        <property name="jar.compress" value="false"/>
+        <property name="manifest.file" value="manifest.mf"/>
+        <property name="main.class" value="javaapplication1.JavaApplication1"/>
+        <property name="run.jvmargs" value=""/>
+        <property name="run.jvmargs.ide" value=""/>
+        <property name="javadoc.notree" value="false"/>
+        <property name="javadoc.use" value="true"/>
+        <property name="javadoc.nonavbar" value="false"/>
+        <property name="javadoc.noindex" value="false"/>
+        <property name="javadoc.splitindex" value="true"/>
+        <property name="javadoc.author" value="false"/>
+        <property name="javadoc.version" value="false"/>
+        <property name="javadoc.windowtitle" value=""/>
+        <property name="javadoc.private" value="false"/>
+        <property name="javadoc.additionalparam" value=""/>
+        <property name="javac.compilerargs" value=""/>
+        <property name="build.classes.excludes" value="**/*.java,**/*.form"/>
+        <property name="excludes" value=""/>
+        <property name="includes" value="**"/>
+    </target>
+
+    <target name="-post-init">
+        <!-- Empty placeholder for easier customization. -->
+        <!-- You can override this target in the ../build.xml file. -->
+    </target>
+
+    <target name="-init-check" depends="-do-init">
+        <fail unless="src.dir">Must set src.dir</fail>
+        <fail unless="test.src.dir">Must set test.src.dir</fail>
+        <fail unless="build.dir">Must set build.dir</fail>
+        <fail unless="dist.dir">Must set dist.dir</fail>
+        <fail unless="build.classes.dir">Must set build.classes.dir</fail>
+        <fail unless="dist.jar">Must set dist.jar</fail>
+    </target>
+
+    <target name="-init" depends="-pre-init,-init-private,-init-user,-init-project,-do-init,-post-init,-init-check">
+    </target>
+
+    <!-- =========================
+         COMPILATION SECTION
+         ========================= -->
+    <target name="-pre-compile">
+        <!-- Empty placeholder for easier customization. -->
+        <!-- You can override this target in the ../build.xml file. -->
+    </target>
+
+    <target name="-do-depend-compile" depends="-init,-pre-compile" if="do.depend">
+        <depend srcdir="${src.dir}" destdir="${build.classes.dir}" classpath="${javac.classpath}"/>
+    </target>
+
+    <target name="-do-compile" depends="-init,-pre-compile,-do-depend-compile">
+        <mkdir dir="${build.classes.dir}"/>
+        <mkdir dir="${build.generated.sources.dir}/ap-source-output"/>
+        <javac srcdir="${src.dir}" destdir="${build.classes.dir}"
+               classpath="${javac.classpath}"
+               source="${javac.source}" target="${javac.target}"
+               debug="true" deprecation="${javac.deprecation}"
+               encoding="${source.encoding}"
+               includeantruntime="false">
+            <compilerarg line="${javac.compilerargs}"/>
+        </javac>
+        <copy todir="${build.classes.dir}">
+            <fileset dir="${src.dir}" excludes="${build.classes.excludes},${excludes}" includes="${includes}"/>
+        </copy>
+    </target>
+
+    <target name="-post-compile">
+        <!-- Empty placeholder for easier customization. -->
+        <!-- You can override this target in the ../build.xml file. -->
+    </target>
+
+    <target name="compile" depends="-init,-pre-compile,-do-depend-compile,-do-compile,-post-compile"
+            description="Compile project sources.">
+    </target>
+
+    <!-- =========================
+         JAR SECTION
+         ========================= -->
+    <target name="-pre-jar">
+        <!-- Empty placeholder for easier customization. -->
+        <!-- You can override this target in the ../build.xml file. -->
+    </target>
+
+    <target name="-do-jar" depends="-init,compile,-pre-jar">
+        <mkdir dir="${dist.dir}"/>
+        <jar jarfile="${dist.jar}" manifest="${manifest.file}" compress="${jar.compress}">
+            <fileset dir="${build.classes.dir}"/>
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+            </manifest>
+        </jar>
+    </target>
+
+    <target name="-post-jar">
+        <!-- Empty placeholder for easier customization. -->
+        <!-- You can override this target in the ../build.xml file. -->
+    </target>
+
+    <target name="jar" depends="-init,compile,-pre-jar,-do-jar,-post-jar"
+            description="Build JAR.">
+    </target>
+
+    <!-- =========================
+         EXECUTION SECTION
+         ========================= -->
+    <target name="run" depends="-init,compile"
+            description="Run a main class.">
+        <java fork="true" classname="${main.class}">
+            <classpath>
+                <path path="${run.classpath}"/>
+            </classpath>
+        </java>
+    </target>
+
+    <!-- =========================
+         DEBUGGING SECTION
+         ========================= -->
+    <target name="-debug-start-debugger" depends="-init">
+        <nbjpdastart addressproperty="jpda.address" name="${ant.project.name}" transport="dt_socket">
+            <classpath>
+                <path path="${debug.classpath}"/>
+            </classpath>
+        </nbjpdastart>
+    </target>
+
+    <target name="-debug-start-debuggee" depends="-init,compile">
+        <java fork="true" classname="${main.class}">
+            <jvmarg value="-Xdebug"/>
+            <jvmarg value="-Xrunjdwp:transport=dt_socket,address=${jpda.address}"/>
+            <classpath>
+                <path path="${debug.classpath}"/>
+            </classpath>
+        </java>
+    </target>
+
+    <target name="debug" depends="-init,compile,-debug-start-debugger,-debug-start-debuggee"
+            description="Debug project in IDE.">
+    </target>
+
+    <!-- =========================
+         JAVADOC SECTION
+         ========================= -->
+    <target name="-pre-javadoc">
+        <!-- Empty placeholder for easier customization. -->
+        <!-- You can override this target in the ../build.xml file. -->
+    </target>
+
+    <target name="-do-javadoc" depends="-init,-pre-javadoc">
+        <mkdir dir="${dist.javadoc.dir}"/>
+        <javadoc destdir="${dist.javadoc.dir}" source="${javac.source}"
+                 notree="${javadoc.notree}" use="${javadoc.use}"
+                 nonavbar="${javadoc.nonavbar}" noindex="${javadoc.noindex}"
+                 splitindex="${javadoc.splitindex}" author="${javadoc.author}"
+                 version="${javadoc.version}" windowtitle="${javadoc.windowtitle}"
+                 private="${javadoc.private}" additionalparam="${javadoc.additionalparam}"
+                 failonerror="true" useexternalfile="true" encoding="${source.encoding}">
+            <classpath>
+                <path path="${javac.classpath}"/>
+            </classpath>
+            <fileset dir="${src.dir}" includes="**/*.java" excludes="${excludes}"/>
+        </javadoc>
+    </target>
+
+    <target name="-post-javadoc">
+        <!-- Empty placeholder for easier customization. -->
+        <!-- You can override this target in the ../build.xml file. -->
+    </target>
+
+    <target name="javadoc" depends="-init,-pre-javadoc,-do-javadoc,-post-javadoc"
+            description="Build Javadoc.">
+    </target>
+
+    <!-- =========================
+         TEST COMPILATION SECTION
+         ========================= -->
+    <target name="-pre-compile-test">
+        <!-- Empty placeholder for easier customization. -->
+        <!-- You can override this target in the ../build.xml file. -->
+    </target>
+
+    <target name="-do-compile-test" depends="-init,-pre-compile-test,compile">
+        <mkdir dir="${build.test.classes.dir}"/>
+        <javac srcdir="${test.src.dir}" destdir="${build.test.classes.dir}"
+               classpath="${javac.test.classpath}"
+               source="${javac.source}" target="${javac.target}"
+               debug="true" deprecation="${javac.deprecation}"
+               encoding="${source.encoding}"
+               includeantruntime="false">
+            <compilerarg line="${javac.compilerargs}"/>
+        </javac>
+        <copy todir="${build.test.classes.dir}">
+            <fileset dir="${test.src.dir}" excludes="${build.classes.excludes},${excludes}" includes="${includes}"/>
+        </copy>
+    </target>
+
+    <target name="-post-compile-test">
+        <!-- Empty placeholder for easier customization. -->
+        <!-- You can override this target in the ../build.xml file. -->
+    </target>
+
+    <target name="compile-test" depends="-init,-pre-compile-test,-do-compile-test,-post-compile-test"
+            description="Compile unit tests.">
+    </target>
+
+    <!-- =========================
+         TEST EXECUTION SECTION
+         ========================= -->
+    <target name="-pre-test-run">
+        <!-- Empty placeholder for easier customization. -->
+        <!-- You can override this target in the ../build.xml file. -->
+    </target>
+
+    <target name="-do-test-run" depends="-init,-pre-test-run,compile-test">
+        <mkdir dir="${build.test.results.dir}"/>
+        <junit dir="${basedir}" fork="true" showoutput="true" failureproperty="tests.failed" errorproperty="tests.failed">
+            <batchtest todir="${build.test.results.dir}">
+                <fileset dir="${test.src.dir}" includes="**/*Test.java"/>
+            </batchtest>
+            <classpath>
+                <path path="${run.test.classpath}"/>
+            </classpath>
+            <formatter type="brief" usefile="false"/>
+            <formatter type="xml"/>
+        </junit>
+    </target>
+
+    <target name="-post-test-run">
+        <!-- Empty placeholder for easier customization. -->
+        <!-- You can override this target in the ../build.xml file. -->
+    </target>
+
+    <target name="test" depends="-init,-pre-test-run,-do-test-run,-post-test-run"
+            description="Run unit tests.">
+        <fail if="tests.failed" unless="ignore.failing.tests">Some tests failed; see details above.</fail>
+    </target>
+
+    <!-- =========================
+         CLEANUP SECTION
+         ========================= -->
+    <target name="-pre-clean">
+        <!-- Empty placeholder for easier customization. -->
+        <!-- You can override this target in the ../build.xml file. -->
+    </target>
+
+    <target name="-do-clean" depends="-init,-pre-clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+
+    <target name="-post-clean">
+        <!-- Empty placeholder for easier customization. -->
+        <!-- You can override this target in the ../build.xml file. -->
+    </target>
+
+    <target name="clean" depends="-init,-pre-clean,-do-clean,-post-clean"
+            description="Clean build products.">
+    </target>
+
+    <target name="default" depends="run"/>
+
+</project>
